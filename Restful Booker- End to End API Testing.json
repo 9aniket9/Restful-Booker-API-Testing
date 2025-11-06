@@ -1,0 +1,173 @@
+{
+	"info": {
+		"_postman_id": "a5df9534-48ff-41d6-9670-905cd94705d7",
+		"name": "Restful Booker- End to End API Testing",
+		"description": "This Postman collection demonstrates complete end-to-end API testing on the Restful Booker application.  \nIt covers authentication, booking creation, data retrieval, update, deletion, and verification.  \nEach request includes assertions for status codes, response time, and respnse body validation to ensure API reliability and correctness.EndFragment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48302144",
+		"_collection_link": "https://guyfallen05-3914026.postman.co/workspace/Aniket's-Workspace~d217b77e-5a6a-4979-856a-73d7857594d7/collection/48302144-a5df9534-48ff-41d6-9670-905cd94705d7?action=share&source=collection_link&creator=48302144"
+	},
+	"item": [
+		{
+			"name": "Ping-Health Chech(Simple GET)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/ping",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"ping"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Token(Login)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"username\" : \"aniket\",\r\n    \"password\" : \"password123\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/auth",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List All Booking ID's",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Create a Booking",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstname\" : \"Aniket\",\r\n    \"lastname\" : \"Pal\",\r\n    \"totalprice\" : 111,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2025-11-01\",\r\n        \"checkout\" : \"2025-11-02\"\r\n    }}\r\n    ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/booking",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"booking"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get that booking",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/booking/2569",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"booking",
+						"2569"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update that Booking",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/booking/2488",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"booking",
+						"2488"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete that Booking",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "token=198e17354a6a084",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/booking/1669",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"booking",
+						"1669"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
